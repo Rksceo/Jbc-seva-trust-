@@ -1,0 +1,77 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "User's email address",
+          "maxLength": 100
+        },
+        "name": {
+          "type": "string",
+          "description": "User's full name",
+          "maxLength": 100
+        },
+        "createdAt": {
+          "type": "number",
+          "description": "Timestamp when user was created"
+        }
+      },
+      "required": ["email", "name", "createdAt"]
+    },
+    "Donation": {
+      "title": "Donation",
+      "description": "A donation made by a user",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The ID of the user who made the donation",
+          "maxLength": 128
+        },
+        "amount": {
+          "type": "number",
+          "description": "Donation amount in INR"
+        },
+        "causeId": {
+          "type": "string",
+          "description": "The ID of the cause being supported",
+          "maxLength": 64
+        },
+        "donorName": {
+          "type": "string",
+          "description": "Name provided during donation",
+          "maxLength": 100
+        },
+        "panNumber": {
+          "type": "string",
+          "description": "PAN number for tax exemption",
+          "maxLength": 10
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "completed", "failed"],
+          "description": "Status of the donation"
+        },
+        "createdAt": {
+          "type": "number",
+          "description": "Timestamp of the donation"
+        }
+      },
+      "required": ["userId", "amount", "causeId", "donorName", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "Stores user profiles."
+    },
+    "donations/{donationId}": {
+      "schema": "Donation",
+      "description": "Stores individual donations."
+    }
+  }
+}
